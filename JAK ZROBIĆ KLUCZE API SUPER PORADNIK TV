@@ -1,0 +1,31 @@
+JAK ZROBIĆ KLUCZE API DO PIERIEWODCZARKI
+
+Bez kluczy skrypt też działa, ale tłumaczy przez Google Translate, które słabo radzi sobie ze slangiem. Klucz Gemini włącza tłumaczenie przez AI. Klucze Groq i OpenRouter są dodatkowe: przejmują robotę, gdy Gemini padnie albo skończy się limit. Wszystkie są darmowe.
+
+1. GEMINI (główny tłumacz)
+- Wejdź na https://aistudio.google.com/apikey i zaloguj się kontem Google (regulamin wymaga 18 lat).
+- Zaakceptuj regulamin. Nowe konto może od razu dostać gotowy klucz. Jeśli go nie ma, kliknij „Create API key”.
+- Skopiuj klucz.
+- Na dwaczu kliknij „Pieriewodczarka” w prawym górnym rogu. W polu „Tłumacz” wybierz „Gemini” i wklej klucz w „Klucz API”.
+- Kliknij „Sprawdź”. Ma się pojawić „Działa” i przetłumaczone zdanie. Świeży klucz może ruszyć dopiero po minucie.
+
+2. GROQ (zapas, nieobowiązkowy)
+- Wejdź na https://console.groq.com/keys i załóż konto.
+- Kliknij „Create API Key”, wpisz dowolną nazwę i od razu skopiuj klucz, bo potem strona nie pokaże go w całości.
+- W opcjach skryptu wklej go niżej, pod „Zapas 1, gdy Gemini zawiedzie: Groq”. Ta część jest widoczna tylko po wybraniu Gemini.
+- Kliknij „Sprawdź Groq”.
+
+3. OPENROUTER (drugi zapas, nieobowiązkowy)
+- Wejdź na https://openrouter.ai/settings/keys i załóż konto.
+- Utwórz nowy klucz z dowolną nazwą i od razu go skopiuj.
+- W opcjach skryptu wklej go pod „Zapas 2, gdy zawiedzie też Groq: OpenRouter”.
+- Kliknij „Sprawdź OpenRouter”. Może to potrwać do około 40 sekund.
+- Jeśli wyskoczy komunikat o prywatności, zezwól na darmowe modele na https://openrouter.ai/settings/privacy.
+- Nic nie płacisz, bo skrypt blokuje płatne modele. Darmowy limit to zwykle 50 zapytań dziennie.
+
+Pól „Model” i „Modele” nie ruszaj.
+
+WAŻNE
+- Każdy robi własne klucze. Nie wklejaj ich w temacie i zamazuj na screenach. Jak klucz wycieknie, usuń go na tej samej stronie i zrób nowy.
+- Tłumaczony tekst leci do Google, Groqa albo OpenRoutera, więc nie tłumacz tak niczego prywatnego.
+- Gdy limit się skończy, skrypt sam przejdzie na zapas, a potem na Google Translate. Do AI wróci, gdy limit się odnowi.
