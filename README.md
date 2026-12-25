@@ -1,6 +1,6 @@
 # Pieriewodczarka
 
-Twoja osobista tłumaczka z dwacza. Userscript, który tłumaczy posty z [2ch.org](https://2ch.org/b/) na polski i pomaga przy tym uczyć się rosyjskiego.
+Twoja osobista tłumaczka. Userscript, który tłumaczy posty z [2ch.org](https://2ch.org/b/) na polski i pomaga przy tym uczyć się rosyjskiego.
 
 ## Co potrafi
 
