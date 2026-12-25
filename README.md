@@ -15,6 +15,8 @@ Najechanie na słowo podświetla je w oryginale i transkrypcji, a po analizie AI
 
 **Słownik.** Kliknij rosyjskie słowo w okienku, żeby zobaczyć jego znaczenie, tabelę odmiany z akcentami, a przy czasownikach także parę aspektową i rekcję. Odmiana i akcenty pochodzą z angielskiego Wikisłownika. Gdy słowa tam nie ma, może je podać AI, a skrypt to zaznacza.
 
+Jeśli zdanie nie jest pokolorowane, słowo tłumaczy Google Translate, bez zużywania limitu AI. Znaczenie i formę w konkretnym zdaniu sprawdzisz wtedy przyciskiem „Zapytaj AI o to zdanie” (gdy jako tłumacz wybrane jest Gemini). Przy pokolorowanym zdaniu AI jest pytane od razu.
+
 **Odsłuch.** Syntezator czyta tekst w tempie zwykłym lub wolnym. Dla części słów są też nagrania ludzi z Wikisłownika.
 
 **Ściągawka z cyrylicy.** Można ją przeciągnąć w dowolne miejsce. Gdy jest widoczna, litera pod myszką podświetla się w tekście i na ściągawce.
@@ -56,18 +58,26 @@ Od razu po instalacji działa Google Translate, bez żadnego klucza. Gemini lepi
 
 **Groq (zapasowy, nieobowiązkowy)**
 1. Utwórz klucz na [console.groq.com/keys](https://console.groq.com/keys).
-2. Wklej go w sekcji „Zapas, gdy Gemini zawiedzie: Groq”.
+2. Wklej go w sekcji „Zapas 1, gdy Gemini zawiedzie: Groq”.
 3. Kliknij „Sprawdź Groq”.
 
-Gdy Gemini zawiedzie lub wyczerpie limit, skrypt przechodzi na Groqa, a potem na Google Translate. Do AI wraca sam, gdy limit się odnowi.
+**OpenRouter (drugi zapas, nieobowiązkowy)**
+1. Utwórz klucz na [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys).
+2. Wklej go w sekcji „Zapas 2, gdy zawiedzie też Groq: OpenRouter”.
+3. Kliknij „Sprawdź OpenRouter”. Może to potrwać do około 40 sekund.
+
+Skrypt używa tylko darmowych modeli OpenRoutera, a płatne blokuje. Darmowy limit to zwykle 50 zapytań dziennie. W polu „Modele” można wpisać kilka modeli po przecinku, a skrypt próbuje ich po kolei. Jeśli pojawi się komunikat o prywatności, zezwól na darmowe modele w [ustawieniach konta](https://openrouter.ai/settings/privacy).
+
+Gdy Gemini zawiedzie lub wyczerpie limit, skrypt przechodzi kolejno na Groqa, OpenRoutera i Google Translate. Zapasy bez klucza pomija. Do AI wraca sam, gdy limit się odnowi.
 
 Automatyczne kolorowanie części mowy to dodatkowe zapytanie do AI przy każdym tłumaczeniu szczegółowym. Żeby oszczędzać limit, wyłącz je w opcjach i używaj napisu „Pokaż części mowy” tylko wtedy, gdy go potrzebujesz.
 
 ## Prywatność
 
 - Klucze są zapisane w Tampermonkey na twoim komputerze i trafiają tylko do usługi, do której należą. Nikomu ich nie pokazuj.
-- Tłumaczony tekst jest wysyłany do Google (Translate lub Gemini) albo Groqa. Przy tłumaczeniu fragmentu AI może dostać też resztę posta jako kontekst. Odsłuch korzysta z Google, a kliknięte słowa są sprawdzane w Wikisłowniku.
+- Tłumaczony tekst jest wysyłany do Google (Translate lub Gemini), Groqa albo OpenRoutera, który przekazuje go dostawcy wybranego modelu. Przy tłumaczeniu fragmentu AI może dostać też resztę posta jako kontekst. Odsłuch korzysta z Google, a kliknięte słowa są sprawdzane w Wikisłowniku.
 - Według [regulaminu Gemini API](https://ai.google.dev/gemini-api/terms) treści z darmowej wersji mogą służyć do ulepszania produktów Google. Wyjątkiem są użytkownicy z Europejskiego Obszaru Gospodarczego, Szwajcarii i Wielkiej Brytanii. Mimo to nie tłumacz w ten sposób prywatnych danych.
+- Dostawcy części darmowych modeli na OpenRouterze mogą zapisywać zapytania lub używać ich do trenowania.
 - Regulamin Gemini API wymaga ukończenia 18 lat.
 
 ## Ograniczenia
